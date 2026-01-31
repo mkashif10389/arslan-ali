@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semarelda Technical Works - Leading Construction & Maintenance Experts in UAE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+
+:root {
+    --primary-orange: #ff6b35;
+    --dark-navy: #1a2332;
+    --light-gray: #fafbfc;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+    --white: #ffffff;
+    --gold-accent: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    color: var(--text-dark);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Language Switcher */
+.language-switcher {
+    position: fixed;
+    top: 90px;
+    right: 30px;
+    z-index: 999;
+    background: white;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    display: flex;
+    overflow: hidden;
+}
+
+.language-switcher button {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.language-switcher button.active {
+    background: var(--primary-orange);
+    color: white;
+}
+
+.language-switcher button:hover {
+    background: rgba(255, 107, 53, 0.1);
+}
+
+.language-switcher button.active:hover {
+    background: var(--primary-orange);
+}
+
+/* Header & Navigation */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(26, 35, 50, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.header.scrolled {
+    padding: 0.6rem 0;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-3px);
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-orange), #ff8c6b);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text .brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-orange);
+    letter-spacing: 0.5px;
+}
+
+.logo-text .brand-tagline {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-menu > li {
+    position: relative;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-orange);
+}
+
+.nav-menu a.active {
+    color: var(--primary-orange);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(26, 35, 50, 0.98);
+    backdrop-filter: blur(10px);
+    min-width: 280px;
+    padding: 1rem 0;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu a::after {
+    display: none;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary-orange);
+    padding-left: 2rem;
+}
+
+.call-button {
+    background: var(--primary-orange);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    font-size: 14px;
+}
+
+.call-button:hover {
+    background: #ff5722;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+}
+
+.call-button i {
+    font-size: 16px;
+    animation: ring 1s ease-in-out infinite;
+}
+
+@keyframes ring {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(-10deg); }
+    20%, 40% { transform: rotate(10deg); }
+}
+
+/* Mobile Menu Toggle */
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    width: 30px;
+    height: 3px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(26, 35, 50, 0.75), rgba(26, 35, 50, 0.75)),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070') center/cover;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
+}
+
+.hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-accent);
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--gold-accent);
+    animation: fadeInUp 1s ease 0.2s both;
+    backdrop-filter: blur(10px);
+}
+
+.hero-badge i {
+    font-size: 16px;
+}
+
+.hero-title {
+    font-size: 68px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    font-weight: 300;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.8s both;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.5rem;
+    background: var(--primary-orange);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+}
+
+.hero-btn:hover {
+    background: #ff5722;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+}
+
+.hero-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.hero-btn.secondary:hover {
+    background: var(--white);
+    color: var(--primary-orange);
+    border-color: var(--white);
+}
+
+/* Trust Bar */
+.trust-bar {
+    background: var(--white);
+    padding: 3rem 0;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+.trust-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.trust-icon {
+    font-size: 48px;
+    color: var(--primary-orange);
+    margin-bottom: 1rem;
+}
+
+.trust-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dark-navy);
+    margin-bottom: 0.5rem;
+}
+
+.trust-text {
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Section Styles */
+.section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-subtitle {
+    color: var(--primary-orange);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--dark-navy);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* About Section */
+.about-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--dark-navy);
+    margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.about-text p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 15px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.feature-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.feature-box i {
+    font-size: 24px;
+    color: var(--primary-orange);
+    margin-top: 0.2rem;
+}
+
+.feature-box div h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 0.3rem;
+}
+
+.feature-box div p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin: 0;
+}
+
+.about-image {
+    position: relative;
+    height: 550px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Services Section */
+.services-section {
+    padding: 100px 0;
+    background: var(--light-gray);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.service-card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-orange), var(--gold-accent));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+}
+
+.service-icon {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, var(--primary-orange), #ff8c6b);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: rotateY(360deg);
+}
+
+.service-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 1rem;
+}
+
+.service-description {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+}
+
+.service-link {
+    color: var(--primary-orange);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s ease;
+    font-size: 14px;
+}
+
+.service-link:hover {
+    gap: 1rem;
+}
+
+/* Why Choose Us Section */
+.why-choose-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.why-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: var(--light-gray);
+    border-radius: 12px;
+    transition: all 0.4s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.why-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-orange), #ff8c6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: white;
+    margin: 0 auto 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.why-card:hover .why-icon {
+    transform: rotateY(360deg);
+}
+
+.why-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 1rem;
+}
+
+.why-card p {
+    color: var(--text-light);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* Portfolio Section */
+.portfolio-section {
+    padding: 100px 0;
+    background: var(--light-gray);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.portfolio-item {
+    position: relative;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(26, 35, 50, 0.95), transparent);
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    transform: translateY(0);
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-overlay h3 {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-overlay p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+/* Process Section */
+.process-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.process-step {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+}
+
+.step-number {
+    position: absolute;
+    top: 0;
+    right: 1rem;
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(255, 107, 53, 0.1);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.step-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-orange), #ff8c6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.process-step h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.process-step p {
+    color: var(--text-light);
+    line-height: 1.7;
+    font-size: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    padding: 100px 0;
+    background: var(--light-gray);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+}
+
+.stars {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.stars i {
+    color: var(--gold-accent);
+    font-size: 18px;
+}
+
+.testimonial-card p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.client-info h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 0.3rem;
+}
+
+.client-info span {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--dark-navy) 0%, #2c3e50 100%);
+}
+
+.cta-content {
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.cta-content p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.5rem;
+    background: var(--primary-orange);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+}
+
+.cta-btn:hover {
+    background: #ff5722;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+}
+
+.cta-btn.secondary {
+    background: white;
+    color: var(--primary-orange);
+}
+
+.cta-btn.secondary:hover {
+    background: var(--light-gray);
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.contact-card {
+    background: var(--light-gray);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.contact-card i {
+    font-size: 48px;
+    color: var(--primary-orange);
+    margin-bottom: 1.5rem;
+}
+
+.contact-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    margin-bottom: 1rem;
+}
+
+.contact-card p,
+.contact-card a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.6;
+    display: block;
+}
+
+.contact-card a:hover {
+    color: var(--primary-orange);
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-navy);
+    color: white;
+    padding: 70px 0 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    margin-bottom: 50px;
+}
+
+.footer-section h3 {
+    font-size: 20px;
+    margin-bottom: 1.5rem;
+    color: var(--primary-orange);
+    font-weight: 700;
+}
+
+.footer-section p,
+.footer-section a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    line-height: 2;
+    display: block;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.footer-section a:hover {
+    color: var(--primary-orange);
+    padding-left: 5px;
+}
+
+.footer-about {
+    max-width: 350px;
+}
+
+.footer-about .brand-name {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-orange);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.contact-info {
+    margin-top: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.contact-item i {
+    font-size: 18px;
+    color: var(--primary-orange);
+    width: 25px;
+}
+
+.contact-item a {
+    display: inline;
+    line-height: 1.5;
+    color: var(--primary-orange);
+}
+
+.contact-item span {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7);
+    }
+}
+
+/* Scroll animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-menu {
+        gap: 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: 52px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .language-switcher {
+        top: 80px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: var(--dark-navy);
+        flex-direction: column;
+        padding: 2rem;
+        transition: left 0.4s ease;
+        align-items: flex-start;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        margin-top: 0.5rem;
+        display: none;
+    }
+
+    .dropdown.active .dropdown-menu {
+        display: block;
+    }
+
+    .hero-section {
+        height: auto;
+        min-height: 100vh;
+        padding: 100px 0 40px;
+    }
+
+    .hero-container {
+        padding: 0 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .hero-badge {
+        font-size: 10px;
+        padding: 0.5rem 1rem;
+        margin-bottom: 1rem;
+        gap: 0.4rem;
+    }
+
+    .hero-badge i {
+        font-size: 12px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .hero-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem 1.5rem;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .section-subtitle {
+        font-size: 12px;
+    }
+
+    .services-section,
+    .about-section,
+    .contact-section,
+    .why-choose-section,
+    .portfolio-section,
+    .process-section,
+    .testimonials-section,
+    .cta-section {
+        padding: 60px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .services-grid,
+    .why-grid,
+    .portfolio-grid,
+    .process-steps,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .service-card,
+    .why-card,
+    .testimonial-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .service-icon,
+    .why-icon,
+    .step-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+
+    .service-title {
+        font-size: 20px;
+    }
+
+    .service-description {
+        font-size: 13px;
+    }
+
+    .trust-bar {
+        padding: 2rem 0;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 0 1.5rem;
+    }
+
+    .trust-item {
+        padding: 1rem 0.5rem;
+    }
+
+    .trust-icon {
+        font-size: 32px;
+        margin-bottom: 0.5rem;
+    }
+
+    .trust-number {
+        font-size: 24px;
+        margin-bottom: 0.3rem;
+    }
+
+    .trust-text {
+        font-size: 11px;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .about-image {
+        height: 300px;
+    }
+
+    .portfolio-item {
+        height: 250px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .contact-card i {
+        font-size: 36px;
+    }
+
+    .contact-card h3 {
+        font-size: 18px;
+    }
+
+    .cta-content h2 {
+        font-size: 28px;
+    }
+
+    .cta-content p {
+        font-size: 15px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer {
+        padding: 40px 0 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .nav-container,
+    .section-container {
+        padding: 0 1.5rem;
+    }
+
+    .language-switcher {
+        top: 70px;
+        right: 10px;
+        transform: scale(0.85);
+    }
+
+    .language-switcher button {
+        padding: 0.5rem 1rem;
+        font-size: 11px;
+    }
+
+    .call-button {
+        padding: 0.6rem 1.2rem;
+        font-size: 12px;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .logo-text .brand-name {
+        font-size: 16px;
+    }
+
+    .logo-text .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 26px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-number {
+        font-size: 20px;
+    }
+
+    .trust-text {
+        font-size: 10px;
+    }
+
+    .service-title {
+        font-size: 18px;
+    }
+
+    .service-description {
+        font-size: 12px;
+    }
+
+    .nav-container,
+    .section-container {
+        padding: 0 1rem;
+    }
+
+    .hero-container {
+        padding: 0 1rem;
+    }
+}
+
+/* RTL Support for Arabic */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .nav-menu {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .logo {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .hero-buttons {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .dropdown-menu {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .feature-box,
+[dir="rtl"] .contact-item {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .service-link i,
+[dir="rtl"] .hero-btn i,
+[dir="rtl"] .cta-btn i {
+    transform: rotate(180deg);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button onclick="switchLanguage('en')" class="active" id="lang-en">
+            <i class="fas fa-globe"></i> English
+        </button>
+        <button onclick="switchLanguage('ar')" id="lang-ar">
+            <i class="fas fa-globe"></i> العربية
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name" data-en="SEMARELDA" data-ar="سيماريلدا">SEMARELDA</span>
+                    <span class="brand-tagline" data-en="TECHNICAL WORKS" data-ar="الأعمال الفنية">TECHNICAL WORKS</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active" data-en="HOME" data-ar="الرئيسية">HOME</a></li>
+                    <li><a href="#about" onclick="scrollToSection('about')" data-en="ABOUT" data-ar="من نحن">ABOUT</a></li>
+                    <li class="dropdown">
+                        <a href="#services" class="dropdown-toggle" onclick="scrollToSection('services')">
+                            <span data-en="SERVICES" data-ar="الخدمات">SERVICES</span> <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="steel-concrete.html" data-en="Steel & Concrete Works" data-ar="أعمال الحديد والخرسانة">Steel & Concrete Works</a>
+                            <a href="block-plastering.html" data-en="Block & Plastering" data-ar="البلوك والتلييس">Block & Plastering</a>
+                            <a href="interior-fitout.html" data-en="Interior Fit-Out & Decor" data-ar="التشطيبات الداخلية والديكور">Interior Fit-Out & Decor</a>
+                            <a href="ac-hvac.html" data-en="AC Installation & HVAC" data-ar="تركيب المكيفات والتهوية">AC Installation & HVAC</a>
+                            <a href="landscaping.html" data-en="Smart Landscaping" data-ar="تنسيق الحدائق الذكية">Smart Landscaping</a>
+                            <a href="electrical-plumbing.html" data-en="Electrical & Plumbing" data-ar="الكهرباء والسباكة">Electrical & Plumbing</a>
+                            <a href="waterproofing.html" data-en="Waterproofing Solutions" data-ar="حلول العزل المائي">Waterproofing Solutions</a>
+                            <a href="painting.html" data-en="Professional Painting" data-ar="الدهانات الاحترافية">Professional Painting</a>
+                            <a href="flooring.html" data-en="Flooring Solutions" data-ar="حلول الأرضيات">Flooring Solutions</a>
+                            <a href="cleaning.html" data-en="Cleaning Services" data-ar="خدمات التنظيف">Cleaning Services</a>
+                        </div>
+                    </li>
+                    <li><a href="#portfolio" onclick="scrollToSection('portfolio')" data-en="PORTFOLIO" data-ar="معرض الأعمال">PORTFOLIO</a></li>
+                    <li><a href="#testimonials" onclick="scrollToSection('testimonials')" data-en="TESTIMONIALS" data-ar="آراء العملاء">TESTIMONIALS</a></li>
+                    <li><a href="#contact" onclick="scrollToSection('contact')" data-en="CONTACT" data-ar="اتصل بنا">CONTACT</a></li>
+                </ul>
+            </nav>
+            
+            <a href="tel:00971501102382" class="call-button">
+                <i class="fas fa-phone-alt"></i>
+                <span data-en="Call Now" data-ar="اتصل الآن">Call Now</span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-certificate"></i> 
+                    <span data-en="MUNICIPALITY APPROVED" data-ar="معتمد من البلدية">MUNICIPALITY APPROVED</span>
+                </div>
+                <h1 class="hero-title" data-en="Leading Construction & Maintenance Experts in UAE" data-ar="خبراء البناء والصيانة الرائدون في الإمارات">Leading Construction & Maintenance Experts in UAE</h1>
+                <p class="hero-subtitle" data-en="From luxury interior fit-outs to structural concrete works and landscaping. We deliver world-class craftsmanship for residential and commercial projects across the UAE." data-ar="من التشطيبات الداخلية الفاخرة إلى أعمال الخرسانة الإنشائية وتنسيق الحدائق. نقدم حرفية عالمية المستوى للمشاريع السكنية والتجارية في جميع أنحاء الإمارات.">From luxury interior fit-outs to structural concrete works and landscaping. We deliver world-class craftsmanship for residential and commercial projects across the UAE.</p>
+                <div class="hero-buttons">
+                    <a href="tel:00971501102382" class="hero-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span data-en="Call Now: +971 50 110 2382" data-ar="اتصل الآن: 971 50 110 2382+">Call Now: +971 50 110 2382</span>
+                    </a>
+                    <a href="https://wa.me/00971554517468" target="_blank" class="hero-btn secondary">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-en="WhatsApp Inquiry" data-ar="استفسار واتساب">WhatsApp Inquiry</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar / Stats Section -->
+    <section class="trust-bar">
+        <div class="trust-grid">
+            <div class="trust-item fade-in">
+                <div class="trust-icon"><i class="fas fa-award"></i></div>
+                <div class="trust-number">10+</div>
+                <p class="trust-text" data-en="Years in UAE Market" data-ar="سنوات في سوق الإمارات">Years in UAE Market</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon"><i class="fas fa-building"></i></div>
+                <div class="trust-number">250+</div>
+                <p class="trust-text" data-en="Projects Handed Over" data-ar="المشاريع المسلمة">Projects Handed Over</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon"><i class="fas fa-certificate"></i></div>
+                <div class="trust-number">100%</div>
+                <p class="trust-text" data-en="Municipality Approved" data-ar="معتمد من البلدية">Municipality Approved</p>
+            </div>
+            <div class="trust-item fade-in">
+                <div class="trust-icon"><i class="fas fa-headset"></i></div>
+                <div class="trust-number">24/7</div>
+                <p class="trust-text" data-en="Emergency Maintenance" data-ar="صيانة طوارئ">Emergency Maintenance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="Who We Are" data-ar="من نحن">Who We Are</p>
+                <h2 class="section-title" data-en="Your Trusted Partner in UAE's Skyline" data-ar="شريكك الموثوق في أفق الإمارات">Your Trusted Partner in UAE's Skyline</h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2 data-en="Building Excellence Since 2014" data-ar="بناء التميز منذ 2014">Building Excellence Since 2014</h2>
+                    <p data-en="We are a premier contracting firm specializing in all-in-one building solutions across the UAE. Whether it's a luxury villa renovation in Emirates Hills or a commercial fit-out in Business Bay, our expert team ensures precision, quality, and timely delivery." data-ar="نحن شركة مقاولات رائدة متخصصة في حلول البناء الشاملة في جميع أنحاء الإمارات. سواء كان تجديد فيلا فاخرة في تلال الإمارات أو تركيب تجاري في الخليج التجاري، يضمن فريقنا الخبير الدقة والجودة والتسليم في الوقت المحدد.">We are a premier contracting firm specializing in all-in-one building solutions across the UAE. Whether it's a luxury villa renovation in Emirates Hills or a commercial fit-out in Business Bay, our expert team ensures precision, quality, and timely delivery.</p>
+                    
+                    <p data-en="Our commitment to excellence and adherence to Dubai's strict building regulations has made us the preferred choice for residential and commercial projects throughout the UAE." data-ar="التزامنا بالتميز والالتزام بلوائح البناء الصارمة في دبي جعلنا الخيار المفضل للمشاريع السكنية والتجارية في جميع أنحاء الإمارات.">Our commitment to excellence and adherence to Dubai's strict building regulations has made us the preferred choice for residential and commercial projects throughout the UAE.</p>
+
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 data-en="On-Time Delivery" data-ar="التسليم في الوقت المحدد">On-Time Delivery</h4>
+                                <p data-en="Fast-paced timelines" data-ar="جداول زمنية سريعة">Fast-paced timelines</p>
+                            </div>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 data-en="Quality Materials" data-ar="مواد عالية الجودة">Quality Materials</h4>
+                                <p data-en="Premium-grade products" data-ar="منتجات عالية الجودة">Premium-grade products</p>
+                            </div>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 data-en="Expert Team" data-ar="فريق خبراء">Expert Team</h4>
+                                <p data-en="Certified professionals" data-ar="محترفون معتمدون">Certified professionals</p>
+                            </div>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4 data-en="DEWA Standards" data-ar="معايير ديوا">DEWA Standards</h4>
+                                <p data-en="Full compliance" data-ar="امتثال كامل">Full compliance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070" alt="Semarelda Construction Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="What We Offer" data-ar="ما نقدمه">What We Offer</p>
+                <h2 class="section-title" data-en="Our Expert Services" data-ar="خدماتنا المتخصصة">Our Expert Services</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Steel & Concrete Works" data-ar="أعمال الحديد والخرسانة">Steel & Concrete Works</h3>
+                    <p class="service-description" data-en="Structural skeleton and foundation services with DEWA-standard compliance for residential and commercial buildings." data-ar="خدمات الهيكل الإنشائي والأساسات مع الامتثال لمعايير هيئة كهرباء ومياه دبي للمباني السكنية والتجارية.">Structural skeleton and foundation services with DEWA-standard compliance for residential and commercial buildings.</p>
+                    <a href="steel-concrete.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Block & Plastering" data-ar="البلوك والتلييس">Block & Plastering</h3>
+                    <p class="service-description" data-en="High-quality wall finishes using premium-grade, heat-resistant materials suitable for UAE climate." data-ar="تشطيبات جدران عالية الجودة باستخدام مواد مقاومة للحرارة ومناسبة لمناخ الإمارات.">High-quality wall finishes using premium-grade, heat-resistant materials suitable for UAE climate.</p>
+                    <a href="block-plastering.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Interior Fit-Out & Decor" data-ar="التشطيبات الداخلية والديكور">Interior Fit-Out & Decor</h3>
+                    <p class="service-description" data-en="Gypsum works, false ceilings, and luxury interior decoration to transform your space with elegance." data-ar="أعمال الجبس والأسقف المستعارة والديكور الداخلي الفاخر لتحويل مساحتك بأناقة.">Gypsum works, false ceilings, and luxury interior decoration to transform your space with elegance.</p>
+                    <a href="interior-fitout.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3 class="service-title" data-en="AC Installation & HVAC" data-ar="تركيب المكيفات والتهوية">AC Installation & HVAC</h3>
+                    <p class="service-description" data-en="Specialized cooling solutions designed for the extreme UAE climate with energy-efficient systems." data-ar="حلول تبريد متخصصة مصممة لمناخ الإمارات القاسي مع أنظمة موفرة للطاقة.">Specialized cooling solutions designed for the extreme UAE climate with energy-efficient systems.</p>
+                    <a href="ac-hvac.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Smart Landscaping" data-ar="تنسيق الحدائق الذكية">Smart Landscaping</h3>
+                    <p class="service-description" data-en="Hard & soft landscaping with automated irrigation systems for sustainable outdoor spaces." data-ar="تنسيق الحدائق الصلبة والناعمة مع أنظمة ري آلية للمساحات الخارجية المستدامة.">Hard & soft landscaping with automated irrigation systems for sustainable outdoor spaces.</p>
+                    <a href="landscaping.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Electrical & Plumbing" data-ar="الكهرباء والسباكة">Electrical & Plumbing</h3>
+                    <p class="service-description" data-en="DEWA-standard MEP services ensuring safe and reliable electrical and plumbing installations." data-ar="خدمات MEP بمعايير هيئة كهرباء ومياه دبي لضمان التركيبات الكهربائية والسباكة الآمنة والموثوقة.">DEWA-standard MEP services ensuring safe and reliable electrical and plumbing installations.</p>
+                    <a href="electrical-plumbing.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Waterproofing Solutions" data-ar="حلول العزل المائي">Waterproofing Solutions</h3>
+                    <p class="service-description" data-en="Specialized roof and basement protection against water damage and humidity issues." data-ar="حماية متخصصة للأسطح والأقبية ضد أضرار المياه ومشاكل الرطوبة.">Specialized roof and basement protection against water damage and humidity issues.</p>
+                    <a href="waterproofing.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Professional Painting" data-ar="الدهانات الاحترافية">Professional Painting</h3>
+                    <p class="service-description" data-en="Interior and exterior painting with premium tinting services for lasting beauty." data-ar="دهانات داخلية وخارجية مع خدمات تلوين متميزة لجمال دائم.">Interior and exterior painting with premium tinting services for lasting beauty.</p>
+                    <a href="painting.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Flooring Solutions" data-ar="حلول الأرضيات">Flooring Solutions</h3>
+                    <p class="service-description" data-en="Screeding, self-leveling, tiling, and interlocking for perfect floor finishes." data-ar="التسوية والصب الذاتي والبلاط والإنترلوك للحصول على تشطيبات أرضية مثالية.">Screeding, self-leveling, tiling, and interlocking for perfect floor finishes.</p>
+                    <a href="flooring.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3 class="service-title" data-en="Cleaning Services" data-ar="خدمات التنظيف">Cleaning Services</h3>
+                    <p class="service-description" data-en="Post-construction and deep cleaning services to maintain pristine environments." data-ar="خدمات التنظيف بعد البناء والتنظيف العميق للحفاظ على بيئات نظيفة.">Post-construction and deep cleaning services to maintain pristine environments.</p>
+                    <a href="cleaning.html" class="service-link">
+                        <span data-en="Learn More" data-ar="اعرف المزيد">Learn More</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="Our Advantages" data-ar="مميزاتنا">Our Advantages</p>
+                <h2 class="section-title" data-en="Why Choose Semarelda?" data-ar="لماذا تختار سيماريلدا؟">Why Choose Semarelda?</h2>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 data-en="10+ Years Experience" data-ar="أكثر من 10 سنوات خبرة">10+ Years Experience</h3>
+                    <p data-en="Over a decade of delivering excellence in UAE's construction industry with proven track record." data-ar="أكثر من عقد من تقديم التميز في صناعة البناء في الإمارات مع سجل حافل.">Over a decade of delivering excellence in UAE's construction industry with proven track record.</p>
+                </div>
+
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <h3 data-en="Licensed & Insured" data-ar="مرخص ومؤمن">Licensed & Insured</h3>
+                    <p data-en="Fully licensed by Dubai Municipality with comprehensive insurance coverage for your peace of mind." data-ar="مرخص بالكامل من بلدية دبي مع تغطية تأمينية شاملة لراحة بالك.">Fully licensed by Dubai Municipality with comprehensive insurance coverage for your peace of mind.</p>
+                </div>
+
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 data-en="Expert Team" data-ar="فريق خبراء">Expert Team</h3>
+                    <p data-en="Highly skilled and certified professionals dedicated to delivering superior craftsmanship." data-ar="محترفون ذوو مهارات عالية ومعتمدون ملتزمون بتقديم حرفية متفوقة.">Highly skilled and certified professionals dedicated to delivering superior craftsmanship.</p>
+                </div>
+
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 data-en="Competitive Pricing" data-ar="أسعار تنافسية">Competitive Pricing</h3>
+                    <p data-en="Fair and transparent pricing with no hidden costs, offering the best value for your investment." data-ar="تسعير عادل وشفاف بدون تكاليف خفية، مع أفضل قيمة لاستثمارك.">Fair and transparent pricing with no hidden costs, offering the best value for your investment.</p>
+                </div>
+
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 data-en="Quality Materials" data-ar="مواد عالية الجودة">Quality Materials</h3>
+                    <p data-en="We use only premium-grade, DEWA-approved materials that meet international standards." data-ar="نستخدم فقط مواد عالية الجودة معتمدة من ديوا تلبي المعايير الدولية.">We use only premium-grade, DEWA-approved materials that meet international standards.</p>
+                </div>
+
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 data-en="On-Time Delivery" data-ar="التسليم في الوقت المحدد">On-Time Delivery</h3>
+                    <p data-en="We respect your time and ensure projects are completed within agreed timelines." data-ar="نحترم وقتك ونضمن إكمال المشاريع ضمن الجداول الزمنية المتفق عليها.">We respect your time and ensure projects are completed within agreed timelines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="Our Work" data-ar="أعمالنا">Our Work</p>
+                <h2 class="section-title" data-en="Recent Projects" data-ar="المشاريع الأخيرة">Recent Projects</h2>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053" alt="Luxury Villa Project">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Luxury Villa - Emirates Hills" data-ar="فيلا فاخرة - تلال الإمارات">Luxury Villa - Emirates Hills</h3>
+                        <p data-en="Complete renovation with interior fit-out" data-ar="تجديد كامل مع تشطيبات داخلية">Complete renovation with interior fit-out</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070" alt="Commercial Building">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Commercial Tower - Business Bay" data-ar="برج تجاري - الخليج التجاري">Commercial Tower - Business Bay</h3>
+                        <p data-en="Structural works and MEP installation" data-ar="أعمال إنشائية وتركيب MEP">Structural works and MEP installation</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070" alt="Residential Complex">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Residential Complex - Dubai Marina" data-ar="مجمع سكني - دبي مارينا">Residential Complex - Dubai Marina</h3>
+                        <p data-en="Full construction and landscaping" data-ar="بناء كامل وتنسيق حدائق">Full construction and landscaping</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070" alt="Office Fit-Out">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Office Fit-Out - DIFC" data-ar="تشطيبات مكاتب - DIFC">Office Fit-Out - DIFC</h3>
+                        <p data-en="Modern interior design and installation" data-ar="تصميم داخلي حديث وتركيب">Modern interior design and installation</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=2070" alt="Garden Landscaping">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Garden Villa - Arabian Ranches" data-ar="فيلا حديقة - المرابع العربية">Garden Villa - Arabian Ranches</h3>
+                        <p data-en="Smart landscaping with irrigation systems" data-ar="تنسيق حدائق ذكي مع أنظمة ري">Smart landscaping with irrigation systems</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070" alt="Apartment Renovation">
+                    <div class="portfolio-overlay">
+                        <h3 data-en="Penthouse - Downtown Dubai" data-ar="بنتهاوس - وسط مدينة دبي">Penthouse - Downtown Dubai</h3>
+                        <p data-en="Luxury interior renovation and decor" data-ar="تجديد داخلي فاخر وديكور">Luxury interior renovation and decor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="How We Work" data-ar="كيف نعمل">How We Work</p>
+                <h2 class="section-title" data-en="Our Working Process" data-ar="عملية العمل لدينا">Our Working Process</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step fade-in">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-phone-volume"></i></div>
+                    <h3 data-en="Initial Consultation" data-ar="الاستشارة الأولية">Initial Consultation</h3>
+                    <p data-en="Contact us via phone or WhatsApp to discuss your project requirements and vision." data-ar="اتصل بنا عبر الهاتف أو واتساب لمناقشة متطلبات مشروعك ورؤيتك.">Contact us via phone or WhatsApp to discuss your project requirements and vision.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h3 data-en="Site Inspection" data-ar="فحص الموقع">Site Inspection</h3>
+                    <p data-en="Our experts visit your location to assess the project scope and requirements." data-ar="يزور خبراؤنا موقعك لتقييم نطاق المشروع والمتطلبات.">Our experts visit your location to assess the project scope and requirements.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3 data-en="Quotation & Planning" data-ar="التسعير والتخطيط">Quotation & Planning</h3>
+                    <p data-en="Receive a detailed quotation with timeline and materials breakdown for approval." data-ar="احصل على عرض أسعار مفصل مع الجدول الزمني وتفصيل المواد للموافقة.">Receive a detailed quotation with timeline and materials breakdown for approval.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h3 data-en="Execution" data-ar="التنفيذ">Execution</h3>
+                    <p data-en="Our skilled team begins work using quality materials and professional techniques." data-ar="يبدأ فريقنا الماهر العمل باستخدام مواد عالية الجودة وتقنيات احترافية.">Our skilled team begins work using quality materials and professional techniques.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">05</div>
+                    <div class="step-icon"><i class="fas fa-check-double"></i></div>
+                    <h3 data-en="Quality Check" data-ar="فحص الجودة">Quality Check</h3>
+                    <p data-en="Thorough inspection ensures all work meets our high standards and your expectations." data-ar="الفحص الشامل يضمن أن جميع الأعمال تلبي معاييرنا العالية وتوقعاتك.">Thorough inspection ensures all work meets our high standards and your expectations.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">06</div>
+                    <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                    <h3 data-en="Handover & Support" data-ar="التسليم والدعم">Handover & Support</h3>
+                    <p data-en="Project completion with documentation and ongoing maintenance support available." data-ar="إتمام المشروع مع التوثيق ودعم الصيانة المستمر المتاح.">Project completion with documentation and ongoing maintenance support available.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="Client Feedback" data-ar="آراء العملاء">Client Feedback</p>
+                <h2 class="section-title" data-en="What Our Clients Say" data-ar="ماذا يقول عملاؤنا">What Our Clients Say</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-en="Semarelda transformed our villa with exceptional craftsmanship. The team was professional, punctual, and the quality exceeded our expectations. Highly recommended for anyone in Dubai!" data-ar="حولت سيماريلدا فيلتنا بحرفية استثنائية. كان الفريق محترفًا ودقيقًا وتجاوزت الجودة توقعاتنا. موصى به للغاية لأي شخص في دبي!">"Semarelda transformed our villa with exceptional craftsmanship. The team was professional, punctual, and the quality exceeded our expectations. Highly recommended for anyone in Dubai!"</p>
+                    <div class="client-info">
+                        <h4>Ahmed Al Mansouri</h4>
+                        <span data-en="Emirates Hills Resident" data-ar="مقيم في تلال الإمارات">Emirates Hills Resident</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-en="Outstanding service from start to finish! They handled our commercial fit-out project with precision and delivered on time. The attention to detail was impressive." data-ar="خدمة متميزة من البداية إلى النهاية! تعاملوا مع مشروع تشطيبات مكتبنا التجاري بدقة وسلموه في الوقت المحدد. الاهتمام بالتفاصيل كان مثيرًا للإعجاب.">"Outstanding service from start to finish! They handled our commercial fit-out project with precision and delivered on time. The attention to detail was impressive."</p>
+                    <div class="client-info">
+                        <h4>Sarah Johnson</h4>
+                        <span data-en="Business Bay Office Owner" data-ar="صاحبة مكتب في الخليج التجاري">Business Bay Office Owner</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-en="The landscaping work they did for our garden was absolutely stunning. They created a beautiful outdoor space that we enjoy every day. Professional and creative team!" data-ar="أعمال تنسيق الحدائق التي قاموا بها لحديقتنا كانت مذهلة تمامًا. أنشأوا مساحة خارجية جميلة نستمتع بها كل يوم. فريق محترف ومبدع!">"The landscaping work they did for our garden was absolutely stunning. They created a beautiful outdoor space that we enjoy every day. Professional and creative team!"</p>
+                    <div class="client-info">
+                        <h4>Mohammed Hassan</h4>
+                        <span data-en="Arabian Ranches Homeowner" data-ar="صاحب منزل في المرابع العربية">Arabian Ranches Homeowner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-content fade-in">
+                <h2 data-en="Ready to Start Your Project?" data-ar="هل أنت مستعد لبدء مشروعك؟">Ready to Start Your Project?</h2>
+                <p data-en="Get a free consultation and quote for your construction or renovation project today!" data-ar="احصل على استشارة مجانية وعرض أسعار لمشروع البناء أو التجديد الخاص بك اليوم!">Get a free consultation and quote for your construction or renovation project today!</p>
+                <div class="cta-buttons">
+                    <a href="tel:00971501102382" class="cta-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span data-en="Call: +971 50 110 2382" data-ar="اتصل: 971 50 110 2382+">Call: +971 50 110 2382</span>
+                    </a>
+                    <a href="https://wa.me/00971554517468" target="_blank" class="cta-btn secondary">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-en="WhatsApp: +971 55 451 7468" data-ar="واتساب: 971 55 451 7468+">WhatsApp: +971 55 451 7468</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle" data-en="Get In Touch" data-ar="تواصل معنا">Get In Touch</p>
+                <h2 class="section-title" data-en="Contact Us Today" data-ar="اتصل بنا اليوم">Contact Us Today</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <i class="fas fa-phone"></i>
+                    <h3 data-en="Call Us" data-ar="اتصل بنا">Call Us</h3>
+                    <a href="tel:00971501102382">+971 50 110 2382</a>
+                    <p data-en="Available 24/7 for emergencies" data-ar="متاح 24/7 للطوارئ">Available 24/7 for emergencies</p>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3 data-en="WhatsApp" data-ar="واتساب">WhatsApp</h3>
+                    <a href="https://wa.me/00971554517468" target="_blank">+971 55 451 7468</a>
+                    <p data-en="Quick inquiry response" data-ar="استجابة سريعة للاستفسارات">Quick inquiry response</p>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <i class="fas fa-envelope"></i>
+                    <h3 data-en="Email" data-ar="البريد الإلكتروني">Email</h3>
+                    <a href="mailto:info@semarelda.ae">info@semarelda.ae</a>
+                    <p data-en="Send us your project details" data-ar="أرسل لنا تفاصيل مشروعك">Send us your project details</p>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3 data-en="Location" data-ar="الموقع">Location</h3>
+                    <p data-en="Dubai, United Arab Emirates" data-ar="دبي، الإمارات العربية المتحدة">Dubai, United Arab Emirates</p>
+                    <p data-en="Serving all Emirates" data-ar="نخدم جميع الإمارات">Serving all Emirates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <span class="brand-name" data-en="SEMARELDA TECHNICAL WORKS" data-ar="سيماريلدا للأعمال الفنية">SEMARELDA TECHNICAL WORKS</span>
+                    <p data-en="Your trusted partner for all construction and maintenance needs across the UAE. We deliver world-class craftsmanship with professionalism and precision." data-ar="شريكك الموثوق لجميع احتياجات البناء والصيانة في جميع أنحاء الإمارات. نقدم حرفية عالمية المستوى بالاحترافية والدقة.">Your trusted partner for all construction and maintenance needs across the UAE. We deliver world-class craftsmanship with professionalism and precision.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-certificate"></i>
+                            <span data-en="Municipality Approved Standards" data-ar="معايير معتمدة من البلدية">Municipality Approved Standards</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h3>
+                    <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="#about" onclick="scrollToSection('about')" data-en="About Us" data-ar="من نحن">About Us</a>
+                    <a href="#services" onclick="scrollToSection('services')" data-en="Services" data-ar="الخدمات">Services</a>
+                    <a href="#portfolio" onclick="scrollToSection('portfolio')" data-en="Portfolio" data-ar="معرض الأعمال">Portfolio</a>
+                    <a href="#contact" onclick="scrollToSection('contact')" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Our Services" data-ar="خدماتنا">Our Services</h3>
+                    <a href="steel-concrete.html" data-en="Steel & Concrete" data-ar="الحديد والخرسانة">Steel & Concrete</a>
+                    <a href="interior-fitout.html" data-en="Interior Fit-Out" data-ar="التشطيبات الداخلية">Interior Fit-Out</a>
+                    <a href="ac-hvac.html" data-en="AC & HVAC" data-ar="المكيفات والتهوية">AC & HVAC</a>
+                    <a href="landscaping.html" data-en="Landscaping" data-ar="تنسيق الحدائق">Landscaping</a>
+                    <a href="electrical-plumbing.html" data-en="Electrical & Plumbing" data-ar="الكهرباء والسباكة">Electrical & Plumbing</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-en="Contact Information" data-ar="معلومات الاتصال">Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:00971501102382">+971 50 110 2382</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/00971554517468" target="_blank">+971 55 451 7468</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@semarelda.ae">info@semarelda.ae</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="Dubai, United Arab Emirates" data-ar="دبي، الإمارات">Dubai, United Arab Emirates</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-en="© 2026 Semarelda Technical Works. All rights reserved. | Municipality Approved | DEWA Standards Compliant" data-ar="© 2026 سيماريلدا للأعمال الفنية. جميع الحقوق محفوظة | معتمد من البلدية | متوافق مع معايير ديوا">© 2026 Semarelda Technical Works. All rights reserved. | Municipality Approved | DEWA Standards Compliant</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/00971554517468" target="_blank" class="whatsapp-float" aria-label="Contact via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+
+
+
+
+    <script>
+
+
+
+let currentLanguage = 'en';
+
+// Language Switcher Function
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    const html = document.documentElement;
+    
+    // Update direction
+    if (lang === 'ar') {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+    } else {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+    }
+    
+    // Update all text elements with data attributes
+    document.querySelectorAll('[data-en]').forEach(element => {
+        const text = element.getAttribute('data-' + lang);
+        if (text) {
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                element.placeholder = text;
+            } else {
+                element.textContent = text;
+            }
+        }
+    });
+    
+    // Update active language button
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-ar').classList.toggle('active', lang === 'ar');
+}
+
+// Mobile Menu Toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    }
+
+    // Mobile Dropdown Toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                const dropdown = toggle.parentElement;
+                dropdown.classList.toggle('active');
+            }
+        });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-menu') && !e.target.closest('.mobile-toggle')) {
+            navMenu.classList.remove('active');
+        }
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+});
+
+// Header Scroll Effect
+window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Smooth Scrolling
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        const headerHeight = document.getElementById('header').offsetHeight;
+        const sectionTop = section.offsetTop - headerHeight;
+        
+        window.scrollTo({
+            top: sectionTop,
+            behavior: 'smooth'
+        });
+    }
+    
+    // Update active nav link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+// Scroll Animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observe all fade-in elements
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+});
+
+// Update active nav link on scroll
+window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const scrollPosition = window.scrollY + 200;
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+});
+
+// Prevent dropdown menu from closing on click inside (for mobile)
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    });
+});
+
+// Add smooth scroll to all anchor links
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && href.length > 1) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    // Set default language
+    switchLanguage('en');
+    
+    // Add loading animation to images
+    const images = document.querySelectorAll('img');
+    images.forEach(img => {
+        img.addEventListener('load', function() {
+            this.classList.add('loaded');
+        });
+    });
+});
+
+// Performance optimization: Debounce scroll events
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Optimized scroll handler
+const handleScroll = debounce(() => {
+    // Header scroll effect
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+}, 10);
+
+window.addEventListener('scroll', handleScroll);
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
